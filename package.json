@@ -1,0 +1,12 @@
+{
+  "name": "the-spanish-journey",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MVP start screen with session create/join backend",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

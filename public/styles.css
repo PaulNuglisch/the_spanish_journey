@@ -1,0 +1,251 @@
+:root {
+  --bg: #f4f8f3;
+  --surface: #ffffff;
+  --surface-border: #dbe6d5;
+  --text: #122015;
+  --muted: #536251;
+  --accent: #0f7a3a;
+  --accent-dark: #0a5a2b;
+  --accent-soft: #e8f5ec;
+  --warn: #b53830;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 100% 0%, #daefdf 0%, transparent 35%),
+    radial-gradient(circle at 0% 100%, #edf6df 0%, transparent 30%),
+    var(--bg);
+}
+
+.page {
+  width: min(960px, 92vw);
+  margin: 2rem auto 3rem;
+}
+
+.hero {
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--accent-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.8rem, 2.5vw, 2.6rem);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  max-width: 48ch;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 26px rgba(17, 38, 18, 0.06);
+}
+
+.card h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.25rem;
+}
+
+.card-copy {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.join-form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.player-page {
+  width: min(640px, 92vw);
+}
+
+.session-page {
+  width: min(680px, 92vw);
+}
+
+.player-card {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.session-card {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.player-form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.session-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.session-card-header h2 {
+  margin: 0;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 0.62rem 0.68rem;
+  border: 1px solid #bdcbbb;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+#session-code {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+select {
+  width: 100%;
+  padding: 0.62rem 0.68rem;
+  border: 1px solid #bdcbbb;
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #ffffff;
+}
+
+input:focus {
+  outline: 2px solid rgba(15, 122, 58, 0.22);
+  border-color: var(--accent);
+}
+
+select:focus {
+  outline: 2px solid rgba(15, 122, 58, 0.22);
+  border-color: var(--accent);
+}
+
+.button {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.68rem 0.82rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease, opacity 0.2s ease;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.button.primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.button.secondary {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  border: 1px solid #b7dabb;
+}
+
+.result {
+  margin-top: 0.9rem;
+  border-radius: 10px;
+  padding: 0.65rem 0.72rem;
+  background: #f3f7f3;
+  border: 1px solid #e0e9de;
+  min-height: 2.35rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.success {
+  color: var(--accent-dark);
+  background: #eef8f0;
+  border-color: #d5e9d7;
+}
+
+.error {
+  color: var(--warn);
+  background: #fdf1ef;
+  border-color: #f3d6d2;
+}
+
+.session-badge {
+  display: inline-flex;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #eef8f0;
+  border: 1px solid #d5e9d7;
+  color: var(--accent-dark);
+  font-family: monospace;
+}
+
+.back-link {
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.players-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.player-item {
+  background: #f7fbf6;
+  border: 1px solid #dce8d9;
+  border-radius: 10px;
+  padding: 0.58rem 0.72rem;
+  font-weight: 600;
+}
+
+.player-empty {
+  color: var(--muted);
+  font-weight: 500;
+}

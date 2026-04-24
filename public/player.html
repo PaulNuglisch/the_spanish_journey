@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Spanish Journey - Player Setup</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page player-page">
+      <header class="hero">
+        <p class="eyebrow">Player Setup</p>
+        <h1>Join Session</h1>
+        <p class="subtitle">
+          Enter your player details to join session
+          <span id="session-code-label" class="session-badge">...</span>
+        </p>
+      </header>
+
+      <section class="card player-card">
+        <form id="player-form" class="player-form">
+          <label for="player-name">Your Name</label>
+          <input
+            id="player-name"
+            name="name"
+            type="text"
+            minlength="2"
+            maxlength="30"
+            placeholder="Ana"
+            required
+          />
+
+          <label for="spanish-level">Spanish Level</label>
+          <select id="spanish-level" name="spanishLevel" required>
+            <option value="">Select your level</option>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B1">B1</option>
+            <option value="B2">B2</option>
+            <option value="C1">C1</option>
+            <option value="C2">C2</option>
+          </select>
+
+          <button id="player-submit-btn" class="button primary" type="submit">
+            Play
+          </button>
+        </form>
+        <div id="player-result" class="result muted">
+          Waiting for your details.
+        </div>
+        <a class="back-link" href="/">Back to start</a>
+      </section>
+    </main>
+
+    <script src="/player.js" defer></script>
+  </body>
+</html>

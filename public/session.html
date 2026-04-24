@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Spanish Journey - Session</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page session-page">
+      <header class="hero">
+        <p class="eyebrow">Session Screen</p>
+        <h1>Session <span id="session-code-label" class="session-badge">...</span></h1>
+        <p id="session-subtitle" class="subtitle">Loading session details...</p>
+      </header>
+
+      <section class="card session-card">
+        <div class="session-card-header">
+          <h2>Joined Players</h2>
+          <button id="refresh-session-btn" class="button secondary" type="button">
+            Refresh
+          </button>
+        </div>
+        <ul id="players-list" class="players-list"></ul>
+        <div id="session-result" class="result muted">Checking session...</div>
+        <a class="back-link" href="/">Back to start</a>
+      </section>
+    </main>
+
+    <script src="/session.js" defer></script>
+  </body>
+</html>
