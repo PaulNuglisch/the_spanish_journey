@@ -59,6 +59,40 @@ function normalizeSpanishLevel(rawValue) {
   return rawValue.trim().toUpperCase();
 }
 
+function normalizeParticipantId(rawValue) {
+  if (typeof rawValue !== "string") {
+    return "";
+  }
+  return rawValue.trim();
+}
+
+function getActiveTurnParticipant(session) {
+  if (!Array.isArray(session.participants) || session.participants.length === 0) {
+    return null;
+  }
+
+  if (!Number.isInteger(session.turnIndex) || session.turnIndex < 0) {
+    session.turnIndex = 0;
+  }
+
+  session.turnIndex = session.turnIndex % session.participants.length;
+  return session.participants[session.turnIndex];
+}
+
+function advanceTurn(session) {
+  if (!Array.isArray(session.participants) || session.participants.length === 0) {
+    session.turnIndex = 0;
+    return null;
+  }
+
+  if (!Number.isInteger(session.turnIndex) || session.turnIndex < 0) {
+    session.turnIndex = 0;
+  }
+
+  session.turnIndex = (session.turnIndex + 1) % session.participants.length;
+  return session.participants[session.turnIndex];
+}
+
 function generateSessionCode() {
   let code = "";
   for (let index = 0; index < SESSION_CODE_LENGTH; index += 1) {
@@ -77,6 +111,8 @@ function createSession() {
     const session = {
       code,
       createdAt: new Date().toISOString(),
+      turnIndex: 0,
+      cardDrawCount: 0,
       participants: []
     };
     sessions.set(code, session);
@@ -100,6 +136,7 @@ function addParticipantToSession(session, payload) {
     id: randomUUID(),
     name,
     spanishLevel,
+    score: 0,
     joinedAt: new Date().toISOString()
   };
   session.participants.push(participant);
@@ -224,6 +261,7 @@ async function handleApiRequest(req, pathname, res) {
         participantId: participant.id,
         name: participant.name,
         spanishLevel: participant.spanishLevel,
+        score: participant.score,
         participantsCount: session.participants.length
       });
       return;
@@ -271,7 +309,76 @@ async function handleApiRequest(req, pathname, res) {
       participantId: participant.id,
       name: participant.name,
       spanishLevel: participant.spanishLevel,
+      score: participant.score,
       participantsCount: session.participants.length
+    });
+    return;
+  }
+
+  if (req.method === "POST" && /^\/api\/sessions\/[^/]+\/draw-card$/.test(pathname)) {
+    let payload;
+    try {
+      payload = await readJsonBody(req);
+    } catch (error) {
+      sendJson(res, 400, { error: error.message });
+      return;
+    }
+
+    const rawCode = pathname.split("/")[3] || "";
+    const sessionCode = normalizeSessionCode(decodeURIComponent(rawCode));
+    if (!/^[A-Z0-9]{6}$/.test(sessionCode)) {
+      sendJson(res, 400, { error: "Session code must be 6 letters/numbers." });
+      return;
+    }
+
+    const session = sessions.get(sessionCode);
+    if (!session) {
+      sendJson(res, 404, { error: "Session not found." });
+      return;
+    }
+
+    if (!Array.isArray(session.participants) || session.participants.length === 0) {
+      sendJson(res, 400, { error: "No players in this session yet." });
+      return;
+    }
+
+    const participantId = normalizeParticipantId(payload.participantId);
+    if (!participantId) {
+      sendJson(res, 400, { error: "participantId is required." });
+      return;
+    }
+
+    const participant = session.participants.find((item) => item.id === participantId);
+    if (!participant) {
+      sendJson(res, 404, { error: "Player not found in this session." });
+      return;
+    }
+
+    const activeParticipant = getActiveTurnParticipant(session);
+    if (!activeParticipant) {
+      sendJson(res, 400, { error: "No active player found." });
+      return;
+    }
+
+    if (activeParticipant.id !== participant.id) {
+      sendJson(res, 403, {
+        error: `It is ${activeParticipant.name}'s turn.`,
+        activeParticipantId: activeParticipant.id,
+        activeParticipantName: activeParticipant.name
+      });
+      return;
+    }
+
+    session.cardDrawCount = Number.isInteger(session.cardDrawCount) ? session.cardDrawCount + 1 : 1;
+    const nextParticipant = advanceTurn(session);
+
+    sendJson(res, 200, {
+      message: "Card dragged",
+      draggedByParticipantId: activeParticipant.id,
+      draggedByParticipantName: activeParticipant.name,
+      drawCount: session.cardDrawCount,
+      activeParticipantId: nextParticipant ? nextParticipant.id : null,
+      activeParticipantName: nextParticipant ? nextParticipant.name : null
     });
     return;
   }
@@ -286,14 +393,20 @@ async function handleApiRequest(req, pathname, res) {
       return;
     }
 
+    const activeParticipant = getActiveTurnParticipant(session);
+
     sendJson(res, 200, {
       sessionCode: session.code,
       createdAt: session.createdAt,
+      cardDrawCount: Number.isInteger(session.cardDrawCount) ? session.cardDrawCount : 0,
+      activeParticipantId: activeParticipant ? activeParticipant.id : null,
+      activeParticipantName: activeParticipant ? activeParticipant.name : null,
       participantsCount: session.participants.length,
       participants: session.participants.map((participant) => ({
         id: participant.id,
         name: participant.name || "Anonymous",
         spanishLevel: participant.spanishLevel || "",
+        score: Number.isFinite(participant.score) ? participant.score : 0,
         joinedAt: participant.joinedAt
       }))
     });

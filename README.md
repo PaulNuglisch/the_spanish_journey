@@ -167,7 +167,8 @@ If this structure looks right, next step is to convert this README into:
 Implemented now:
 - Start page UI with `Create Session` and `Join Session`.
 - Player setup page for name + Spanish level.
-- Rough session page with session code + joined player list.
+- Rough session page with session code + joined player list + score display.
+- Turn-based `Drag Card` button (one active player at a time, rotating order).
 - Backend endpoints for creating and joining sessions.
 - In-memory session store for fast local testing.
 
@@ -197,5 +198,6 @@ HOST=0.0.0.0 PORT=3000 npm start
 - `POST /api/sessions/join` with `{ "sessionCode": "ABC123" }` -> validate session code before redirecting to player page
 - `POST /api/sessions/join` with `{ "sessionCode": "ABC123", "name": "Ana", "spanishLevel": "B1" }` -> add player to session
 - `POST /api/sessions/:code/participants` with `{ "name": "Ana", "spanishLevel": "B1" }` -> add player to session
-- `GET /api/sessions/:code` -> fetch session metadata and current joined players
+- `GET /api/sessions/:code` -> fetch session metadata and current joined players (including `score`)
+- `POST /api/sessions/:code/draw-card` with `{ "participantId": "<id>" }` -> active player drags one card, then turn moves to next player
 - `GET /api/health` -> basic health check
